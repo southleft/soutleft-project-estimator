@@ -4,7 +4,7 @@ import ProjectScopeExplorer from './ProjectScopeExplorer';
 const App: React.FC = () => {
   return (
     <div>
-      <main className="py-8">
+      <main>
         <ProjectScopeExplorer />
       </main>
     </div>
