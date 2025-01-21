@@ -70,7 +70,7 @@ const ProjectScopeExplorer: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col space-y-8 gap-8">
+    <div className="flex flex-col">
       {/* Estimate Section */}
       <AnimatePresence>
         {(estimate || isLoading) && selectedServices.length > 0 && (
