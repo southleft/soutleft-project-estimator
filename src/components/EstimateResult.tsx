@@ -44,17 +44,32 @@ const EstimateResult: React.FC<EstimateResultProps> = ({
         </div>
       </div>
 
-      <div className="bg-accent/10 border border-accent/20 p-6 rounded-lg hover:shadow-glow transition-all duration-300">
-        <div className="flex items-start space-x-4">
-          <div className="p-2 bg-accent/20 rounded-lg flex-shrink-0">
-            <Lightbulb className="w-6 h-6 text-accent" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-lg mb-2 text-[#a49981]">Southleft AI Insights</h3>
-            <p className="text-text/80">{result.aiInsight}</p>
+      {result.aiInsight && (
+        <div className="bg-accent/10 border border-accent/20 p-6 rounded-lg hover:shadow-glow transition-all duration-300">
+          <div className="flex items-start space-x-4">
+            <div className="p-2 bg-accent/20 rounded-lg flex-shrink-0">
+              <Lightbulb className="w-6 h-6 text-accent" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="font-semibold text-lg mb-4 text-[#a49981]">Southleft AI Insights</h3>
+              <div className="space-y-4 text-text/80">
+                <div>
+                  <p className="font-medium">1. PROJECT OVERVIEW:</p>
+                  <p className="mt-2">{result.aiInsight.overview}</p>
+                </div>
+                <div>
+                  <p className="font-medium">2. TECHNICAL CONSIDERATIONS:</p>
+                  <p className="mt-2">{result.aiInsight.technical}</p>
+                </div>
+                <div>
+                  <p className="font-medium">3. STRATEGIC RECOMMENDATIONS:</p>
+                  <p className="mt-2">{result.aiInsight.strategic}</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       <div className="flex flex-col items-center">
         <button

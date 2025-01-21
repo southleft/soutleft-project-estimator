@@ -17,12 +17,16 @@ export type ProjectContext = {
   description: string;
 };
 
-export type EstimateResult = {
+export interface EstimateResult {
   timelineRange: string;
   investmentRange: string;
   levelOfEffort: number;
-  aiInsight: string;
-};
+  aiInsight: {
+    overview: string;
+    technical: string;
+    strategic: string;
+  };
+}
 
 export type ProjectSubmission = {
   selectedServices: Service[];

@@ -124,7 +124,9 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({ isOpen, onClose, pr
                       <input type="hidden" name="timeline" value={projectData.estimateResult.timelineRange} />
                       <input type="hidden" name="investment" value={projectData.estimateResult.investmentRange} />
                       <input type="hidden" name="level_of_effort" value={projectData.estimateResult.levelOfEffort.toString()} />
-                      <input type="hidden" name="ai_insight" value={projectData.estimateResult.aiInsight} />
+                      <input type="hidden" name="ai_insight_overview" value={projectData.estimateResult.aiInsight.overview} />
+                      <input type="hidden" name="ai_insight_technical" value={projectData.estimateResult.aiInsight.technical} />
+                      <input type="hidden" name="ai_insight_strategic" value={projectData.estimateResult.aiInsight.strategic} />
                       <input type="hidden" name="timeline_priority" value={projectData.projectContext.timeline} />
                       <input type="hidden" name="content_migration" value={projectData.projectContext.contentMigration ? `Yes (${projectData.projectContext.contentVolume})` : 'No'} />
                       <input type="hidden" name="team_size" value={projectData.projectContext.teamSize} />

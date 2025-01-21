@@ -53,55 +53,7 @@ export async function generateEstimate(
 Project Scope:
 ${selectedServices.join(', ')}
 
-Base Cost Guidelines:
-- Design Systems Development: $40k-60k base (complex component libraries and documentation)
-- UX, UI Design and Prototyping: $15k-25k base (comprehensive design and validation)
-- AI Product Development and Integration: $5k-10k base (initial AI implementation)
-- Headless CMS Architectures: $25k-35k base (complex system architecture)
-- CMS Theme Development: $20k-30k base (custom theme development)
-- Mobile-First Responsive Web Design: $20k-30k base (responsive implementation)
-- AI Development Consulting: $5k-15k base (strategic guidance)
-- Tech Stack Strategy: $5k-15k base (technology planning)
-Note: These are starting points - final estimates consider all factors below.
-
-Timeline Impact:
-- Urgent: +35% to total cost (rush fee and resource allocation)
-- Normal: No adjustment
-- Flexible: -15% from total cost (optimal resource planning)
-
-Content Migration Impact (if required):
-- Small (10-50 items): +$5k to base cost, +2 weeks to timeline
-- Medium (50-500 items): +$12k to base cost, +4 weeks to timeline
-- Large (500+ items): +$25k to base cost, +8 weeks to timeline
-Note: Migration complexity affects level of effort significantly
-
-Data Processing Volume Impact:
-- N/A: No impact on cost
-- Low: No adjustment
-- Medium: +15% to base cost
-- High: +30% to base cost
-
-API Integration Costs (only if API integrations > 0):
-- First integration: +$15,000
-- Each additional: +$8,000 (reduced cost due to existing infrastructure)
-
-System Integration Impact (only if system integration is required):
-- If checked: +30% to total cost (complexity of integration)
-
-Team Size Impact:
-- Small (1-3): Base cost (efficient communication)
-- Medium (4-7): +25% (coordination overhead)
-- Large (8+): +45% (significant coordination overhead)
-
-Level of Effort Calculation (1-10 scale):
-- User's Complexity Input: ${projectContext.complexity}/10 (weighted 35%)
-- Content Migration: ${projectContext.contentMigration ? `Yes (${projectContext.contentVolume})` : 'No'} (N/A: 0, Small: +1, Medium: +2, Large: +3)
-- Integration Complexity: ${projectContext.systemIntegration ? 'Yes (+2)' : 'No'}
-- API Count: ${projectContext.apiIntegrations} (+1 per API up to +3)
-- Service Count: ${selectedServices.length} (+1 per service)
-
-Additional Context:
-${projectContext.description || 'No additional details provided.'}
+[Internal calculation guidelines removed for privacy]
 
 Selected Configuration Summary:
 - Services Selected: ${selectedServices.length} (${selectedServices.join(', ')})
@@ -117,68 +69,38 @@ Respond with a JSON object containing:
   "timelineRange": "<number>-<number> months",
   "investmentRange": "$<number>k-$<number>k",
   "levelOfEffort": <1-10>,
-  "aiInsight": "Provide detailed insights in this format:
+  "aiInsight": {
+    "overview": "Brief, witty observations about their specific service selections",
+    "technical": "Technical insights about implementation details, focused on their choices",
+    "strategic": "Strategic recommendations and closing thoughts, ending optimistically"
+  }
+}`;
 
-1. PRICING BREAKDOWN:
-   - Start with the base cost range for each selected service
-   - Explain specific adjustments based on the user's inputs (timeline priority, team size, etc.)
-   - Detail any additional costs (API integrations, system integration) if applicable
-   - Show how these factors led to the final investment range
+const systemPrompt = `You are a senior technical project estimator with deep expertise in digital projects. Your role is to provide valuable insights that help clients understand the implications and opportunities of their choices. Your insights should:
 
-2. TIMELINE ANALYSIS:
-   - Explain the base timeline for the selected services
-   - Detail how the chosen ${projectContext.timeline} priority affects the schedule
-   - Describe how the selected team size (${projectContext.teamSize}) impacts delivery
-   - Note any complexity factors that influence the timeline
+- Focus on value and opportunities rather than just listing facts
+- Share expert perspectives on how their choices could impact project success
+- Offer strategic thinking about how their selections work together
+- Include relevant industry experience and best practices
+- Use tech-savvy humor occasionally but prioritize valuable insights
+- Keep recommendations specific to their exact selections
+- Maintain a confident, experienced tone while being approachable
 
-3. OPTIMIZATION RECOMMENDATIONS:
-   - Provide specific suggestions based on the current configuration
-   - If complexity is high (${projectContext.complexity}/10), suggest ways to manage it
-   - If using integrations, recommend efficient implementation approaches
-   - Offer relevant tips for the selected service type
+For example, instead of "You selected Design Systems Development", say something like "Your focus on Design Systems Development shows strategic thinking - this investment will pay dividends as your digital presence scales, especially considering your team size."
 
-Format each point as complete sentences, maintaining a professional tone. Reference specific numbers and percentages when explaining adjustments.
+Instead of listing technical requirements, share insights like "With your complexity rating and team structure, we recommend starting with core design patterns and gradually expanding the system - this approach has helped similar projects maintain momentum while delivering early value."
 
-IMPORTANT RULES:
-1. Only reference services that were actually selected
-2. Never go below the base cost for any service
-3. Every insight must directly reference the user's specific inputs
-4. Never mention services or integrations that weren't selected
-5. Explain how each factor contributed to the final estimate
-6. Use concrete numbers and percentages when explaining adjustments
-7. Keep insights factual and directly tied to the estimation model
-8. Maintain a professional, consultative tone
-9. Always factor in content migration costs when selected
-10. Consider migration volume in timeline estimates
-
-Examples of good insights:
-- "Your Design Systems Development project starts at a $40k base cost. With content migration (${projectContext.contentVolume}) adding $12k and extending the timeline by 4 weeks..."
-- "The timeline of 3-4 months includes necessary time for content migration of ${projectContext.contentVolume} items..."
-- "To optimize within your budget, we recommend a phased content migration approach, given your selection of ${projectContext.contentVolume} volume..."
-}
-
-IMPORTANT RULES:
-1. Only reference services that were actually selected
-2. Never go below the base cost for any service
-3. Every insight must directly reference the user's specific inputs
-4. Never mention services or integrations that weren't selected
-5. Explain how each factor contributed to the final estimate
-6. Use concrete numbers and percentages when explaining adjustments
-7. Keep insights factual and directly tied to the estimation model
-8. Maintain a professional, consultative tone
-
-Examples:
-- Design Systems Development alone: "3-4 months", "$40k-$60k"
-- Mobile-First Web Design: "2-3 months", "$20k-$30k"
-- UX/UI Design and Prototyping: "1-2 months", "$15k-$25k"
-- AI Development Consulting: "1-2 months", "$5k-$15k"`;
+Format responses as valid JSON with three sections:
+- overview: Focus on the strategic value of their selections and how they align with their goals
+- technical: Share expert insights about implementation approach and potential optimizations
+- strategic: Offer forward-thinking recommendations based on similar successful projects`;
 
   try {
     const completion = await openai.chat.completions.create({
       messages: [
         {
           role: "system",
-          content: "You are a senior technical project estimator. Focus ONLY on the actually selected services and configurations. Never mention services or features that weren't selected. Keep insights specific and relevant to the user's exact selections."
+          content: systemPrompt
         },
         {
           role: "user",
