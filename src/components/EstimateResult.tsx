@@ -67,7 +67,7 @@ const EstimateResult: React.FC<EstimateResultProps> = ({
                 <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent"></div>
               </div>
             ) : result && (
-              <div className="container mx-auto max-w-7xl px-4 space-y-8 pb-8">
+              <div className="container mx-auto max-w-7xl px-4 space-y-8  pb-8 pt-8">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="bg-background/50 border border-accent/20 p-6 rounded-lg hover:shadow-glow transition-all duration-300">
                     <div className="flex items-start space-x-2 mb-2">
