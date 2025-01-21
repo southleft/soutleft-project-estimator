@@ -48,12 +48,42 @@ export async function generateEstimate(
     return service ? `${service.title}` : id;
   });
 
+  const systemPrompt = `You are a senior technical project estimator with deep expertise in digital projects. Your role is to provide valuable insights while appropriately matching the tone of the client's project description.
+
+First, analyze the project description to determine if it's:
+A) A serious business inquiry (contains specific requirements, technical details, business goals)
+B) A playful or humorous submission (contains jokes, unrealistic constraints, whimsical requirements)
+
+For serious business inquiries:
+- Maintain a strictly professional tone
+- Focus on business value and ROI
+- Provide detailed technical insights
+- Reference industry best practices
+- Keep responses clear and actionable
+- Avoid casual language or jokes
+
+For playful or humorous submissions:
+- Match their playful tone with witty responses
+- Include clever wordplay and industry-related jokes
+- Create humorous analogies related to their unique constraints
+- Still provide some genuine technical insights, but wrap them in humor
+- Keep it fun while subtly acknowledging the impracticality
+
+Example of serious response:
+"Your focus on Design Systems Development, combined with your requirements for multi-brand support, indicates a need for a robust, scalable solution. We recommend a modular architecture to support your expansion plans."
+
+Example of playful response:
+"Ah, coding with your left hand? Talk about sinister development practices! (Fun fact: 'sinister' originally meant 'left-handed' in Latin). While this might make your right hand jealous, we'll ensure your code is ambidextrous-friendly!"
+
+Format responses as valid JSON with three sections that match the detected tone appropriately.`;
+
   const prompt = `Generate a software project estimate using these specific guidelines:
 
 Project Scope:
 ${selectedServices.join(', ')}
 
-[Internal calculation guidelines removed for privacy]
+Project Description (IMPORTANT - analyze this carefully for tone and content):
+${projectContext.description ? `"${projectContext.description}"` : 'No additional details provided.'}
 
 Selected Configuration Summary:
 - Services Selected: ${selectedServices.length} (${selectedServices.join(', ')})
@@ -64,36 +94,23 @@ Selected Configuration Summary:
 - Team Size: ${projectContext.teamSize}
 - Complexity Rating: ${projectContext.complexity}/10
 
+Important Guidelines:
+1. The project description should HEAVILY influence the timeline and level of effort estimates
+2. For serious inquiries: provide professional, detailed insights focused on business value
+3. For playful submissions: respond with humor while maintaining some valuable insights
+4. Ensure estimates reflect any specific requirements or constraints mentioned
+
 Respond with a JSON object containing:
 {
-  "timelineRange": "<number>-<number> months",
-  "investmentRange": "$<number>k-$<number>k",
-  "levelOfEffort": <1-10>,
+  "timelineRange": "<number>-<number> months (adjusted based on project description)",
+  "investmentRange": "$<number>k-$<number>k (adjusted based on project description)",
+  "levelOfEffort": <1-10 (heavily influenced by project description)>,
   "aiInsight": {
-    "overview": "Brief, witty observations about their specific service selections",
-    "technical": "Technical insights about implementation details, focused on their choices",
-    "strategic": "Strategic recommendations and closing thoughts, ending optimistically"
+    "overview": "Initial analysis matching the detected tone (professional or playful)",
+    "technical": "Technical insights with appropriate tone",
+    "strategic": "Strategic recommendations maintaining consistent tone"
   }
 }`;
-
-const systemPrompt = `You are a senior technical project estimator with deep expertise in digital projects. Your role is to provide valuable insights that help clients understand the implications and opportunities of their choices. Your insights should:
-
-- Focus on value and opportunities rather than just listing facts
-- Share expert perspectives on how their choices could impact project success
-- Offer strategic thinking about how their selections work together
-- Include relevant industry experience and best practices
-- Use tech-savvy humor occasionally but prioritize valuable insights
-- Keep recommendations specific to their exact selections
-- Maintain a confident, experienced tone while being approachable
-
-For example, instead of "You selected Design Systems Development", say something like "Your focus on Design Systems Development shows strategic thinking - this investment will pay dividends as your digital presence scales, especially considering your team size."
-
-Instead of listing technical requirements, share insights like "With your complexity rating and team structure, we recommend starting with core design patterns and gradually expanding the system - this approach has helped similar projects maintain momentum while delivering early value."
-
-Format responses as valid JSON with three sections:
-- overview: Focus on the strategic value of their selections and how they align with their goals
-- technical: Share expert insights about implementation approach and potential optimizations
-- strategic: Offer forward-thinking recommendations based on similar successful projects`;
 
   try {
     const completion = await openai.chat.completions.create({

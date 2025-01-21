@@ -24,7 +24,10 @@ const EstimateResult: React.FC<EstimateResultProps> = ({
             <Clock className="w-6 h-6 text-accent" />
             <h3 className="font-semibold text-lg text-[#a49981]">Timeline</h3>
           </div>
-          <p className="text-2xl font-bold text-text">{result.timelineRange}</p>
+          <div>
+            <p className="text-2xl font-bold text-text">{result.timelineRange.split(' (')[0]}</p>
+            <p className="text-xs text-text/60 mt-1">{result.timelineRange.split(' (')[1]?.replace(')', '')}</p>
+          </div>
         </div>
 
         <div className="bg-background/50 border border-accent/20 p-6 rounded-lg hover:shadow-glow transition-all duration-300">
@@ -32,7 +35,10 @@ const EstimateResult: React.FC<EstimateResultProps> = ({
             <DollarSign className="w-6 h-6 text-accent" />
             <h3 className="font-semibold text-lg text-[#a49981]">Investment</h3>
           </div>
-          <p className="text-2xl font-bold text-text">{result.investmentRange}</p>
+          <div>
+            <p className="text-2xl font-bold text-text">{result.investmentRange.split(' (')[0]}</p>
+            <p className="text-xs text-text/60 mt-1">{result.investmentRange.split(' (')[1]?.replace(')', '')}</p>
+          </div>
         </div>
 
         <div className="bg-background/50 border border-accent/20 p-6 rounded-lg hover:shadow-glow transition-all duration-300">

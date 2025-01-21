@@ -14,18 +14,6 @@ type ContactFormModalProps = {
 const ContactFormModal: React.FC<ContactFormModalProps> = ({ isOpen, onClose, projectData }) => {
   const [state, handleSubmit] = useForm("xqaaowvp");
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    console.log('Form submission started');
-    try {
-      const result = await handleSubmit(e);
-      console.log('Form submission result:', result);
-      console.log('Form state after submission:', state);
-    } catch (error) {
-      console.error('Form submission error:', error);
-    }
-  };
-
   return (
     <Transition appear show={isOpen} as={Fragment}>
       <Dialog as="div" className="relative z-50" onClose={onClose}>
@@ -80,7 +68,7 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({ isOpen, onClose, pr
                     </a>
                   </div>
                 ) : (
-                  <form onSubmit={onSubmit} className="space-y-6 md:space-y-10">
+                  <form onSubmit={handleSubmit} className="space-y-6 md:space-y-10">
                     <div className="o-field flex-wrap">
                       <input
                         id="name"
