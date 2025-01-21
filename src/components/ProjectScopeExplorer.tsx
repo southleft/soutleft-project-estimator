@@ -26,27 +26,22 @@ const ProjectScopeExplorer: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleAddService = async (serviceId: string) => {
+  const handleAddService = (serviceId: string) => {
     if (!selectedServices.includes(serviceId)) {
-      const newSelectedServices = [...selectedServices, serviceId];
-      setSelectedServices(newSelectedServices);
-      await updateEstimate(newSelectedServices, projectContext);
+      setSelectedServices([...selectedServices, serviceId]);
     }
   };
 
-  const removeService = async (serviceId: string) => {
-    const newSelectedServices = selectedServices.filter((id) => id !== serviceId);
-    setSelectedServices(newSelectedServices);
-    await updateEstimate(newSelectedServices, projectContext);
+  const removeService = (serviceId: string) => {
+    setSelectedServices(selectedServices.filter((id) => id !== serviceId));
   };
 
-  const handleContextChange = async (newContext: ProjectContext) => {
+  const handleContextChange = (newContext: ProjectContext) => {
     setProjectContext(newContext);
-    await updateEstimate(selectedServices, newContext);
   };
 
-  const updateEstimate = async (services: string[], context: ProjectContext) => {
-    if (services.length === 0) {
+  const handleGenerateEstimate = async () => {
+    if (selectedServices.length === 0) {
       setEstimate(null);
       return;
     }
@@ -55,7 +50,7 @@ const ProjectScopeExplorer: React.FC = () => {
     setError(null);
 
     try {
-      const result = await generateEstimate(services, context);
+      const result = await generateEstimate(selectedServices, projectContext);
       setEstimate(result);
     } catch (err) {
       setError('Failed to generate estimate. Please try again.');
@@ -206,6 +201,15 @@ const ProjectScopeExplorer: React.FC = () => {
             <h3 className="text-lg font-semibold text-[#a49981]">Project Details</h3>
             <div className="flex-1">
               <ProjectContextForm context={projectContext} onChange={handleContextChange} />
+              <div className="mt-6 flex justify-center">
+                <button
+                  onClick={handleGenerateEstimate}
+                  disabled={selectedServices.length === 0}
+                  className="o-button disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <span data-text="Generate Estimate">Generate Estimate</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

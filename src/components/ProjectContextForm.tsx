@@ -94,26 +94,17 @@ const ProjectContextForm: React.FC<ProjectContextFormProps> = ({ context, onChan
     <>
       <style>{selectWrapperStyle}</style>
       <div className="space-y-6">
-        <div>
-          <div className="flex items-center justify-between mb-2">
-            <LabelWithTooltip
-              label="Tell us about your project"
-              tooltip="Share your project vision and requirements to help us understand your needs better. Click the refresh icon → to update the estimate with your description."
-            />
-            <button
-              onClick={handleRefreshEstimate}
-              className="p-1.5 rounded-md hover:bg-accent/10 text-text/70 hover:text-accent transition-colors"
-              title="Update estimate with description"
-            >
-              <RefreshCw className="w-4 h-4" />
-            </button>
-          </div>
+        <div className="space-y-2">
+          <label htmlFor="description" className="text-sm font-medium text-[#a49981]">
+            Tell us about your project
+          </label>
           <textarea
-            name="description"
-            value={description}
-            onChange={handleChange}
+            id="description"
+            value={context.description}
+            onChange={(e) => handleChange('description', e.target.value)}
+            className="w-full bg-[#333] rounded-md border-0 px-4 py-3 text-sm text-text placeholder:text-text/50"
             placeholder="Share your project vision and requirements..."
-            className="mt-2 w-full h-32 px-3 py-2 bg-[#333] border border-accent/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent text-text resize-none"
+            rows={4}
           />
         </div>
 
