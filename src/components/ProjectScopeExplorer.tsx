@@ -81,29 +81,24 @@ const ProjectScopeExplorer: React.FC = () => {
             exit={{ opacity: 0, height: 0, y: -20 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
           >
-            {isLoading ? (
-              <div className="flex items-center justify-center p-12">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-accent"></div>
-              </div>
-            ) : error ? (
+            {error ? (
               <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-500">
                 {error}
               </div>
             ) : (
-              estimate && (
-                <EstimateResult
-                  result={estimate}
-                  selectedServices={services
-                    .flatMap(category =>
-                      category.items.map(item => ({
-                        ...item,
-                        category: category.category
-                      }))
-                    )
-                    .filter(service => selectedServices.includes(service.id))}
-                  projectContext={projectContext}
-                />
-              )
+              <EstimateResult
+                result={estimate}
+                selectedServices={services
+                  .flatMap(category =>
+                    category.items.map(item => ({
+                      ...item,
+                      category: category.category
+                    }))
+                  )
+                  .filter(service => selectedServices.includes(service.id))}
+                projectContext={projectContext}
+                isLoading={isLoading}
+              />
             )}
           </motion.div>
         )}
@@ -117,13 +112,11 @@ const ProjectScopeExplorer: React.FC = () => {
             <h3 className="text-lg font-semibold text-[#a49981]">Available Services</h3>
             <div className="flex-1 pr-2 space-y-6">
               {services.map((category) => (
-                <div key={category.category}>
-                  <h4 className="text-sm font-medium text-[#a49981] mb-2 sticky top-0 backdrop-blur-sm py-2">
-                    {category.category}
-                  </h4>
-                  <div className="space-y-3">
+                <div key={category.category} className="space-y-4">
+                  <h3 className="text-[#a49981] text-sm font-medium">{category.category}</h3>
+                  <div className="space-y-2">
                     {category.items
-                      .filter((service) => !selectedServices.includes(service.id))
+                      .filter(service => !selectedServices.includes(service.id))
                       .map((service) => (
                         <ServiceCard
                           key={service.id}
@@ -131,7 +124,7 @@ const ProjectScopeExplorer: React.FC = () => {
                           title={service.title}
                           description={service.description}
                           icon={service.icon}
-                          onAdd={handleAddService}
+                          onAdd={() => handleAddService(service.id)}
                         />
                       ))}
                   </div>

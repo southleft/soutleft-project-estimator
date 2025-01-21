@@ -2,13 +2,17 @@ import React from 'react';
 import { Dialog, Transition } from '@headlessui/react';
 import { useForm, ValidationError } from '@formspree/react';
 import { X } from 'lucide-react';
-import { ProjectSubmission } from '../types/project';
+import { ProjectSubmission, Service } from '../types/project';
 import { Fragment } from 'react';
 
 type ContactFormModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  projectData: Omit<ProjectSubmission, 'contactInfo' | 'submittedAt'>;
+  projectData: {
+    selectedServices: Service[];
+    projectContext: ProjectSubmission['projectContext'];
+    estimateResult: ProjectSubmission['estimateResult'] | null;
+  };
 };
 
 const ContactFormModal: React.FC<ContactFormModalProps> = ({ isOpen, onClose, projectData }) => {
@@ -109,20 +113,24 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({ isOpen, onClose, pr
 
                     <div className="space-y-6">
                       <input type="hidden" name="selected_services" value={projectData.selectedServices.map(service => `${service.category}: ${service.title}`).join('\n')} />
-                      <input type="hidden" name="timeline" value={projectData.estimateResult.timelineRange} />
-                      <input type="hidden" name="investment" value={projectData.estimateResult.investmentRange} />
-                      <input type="hidden" name="level_of_effort" value={projectData.estimateResult.levelOfEffort.toString()} />
-                      <input type="hidden" name="ai_insight_overview" value={projectData.estimateResult.aiInsight.overview} />
-                      <input type="hidden" name="ai_insight_technical" value={projectData.estimateResult.aiInsight.technical} />
-                      <input type="hidden" name="ai_insight_strategic" value={projectData.estimateResult.aiInsight.strategic} />
                       <input type="hidden" name="timeline_priority" value={projectData.projectContext.timeline} />
-                      <input type="hidden" name="content_migration" value={projectData.projectContext.contentMigration ? `Yes (${projectData.projectContext.contentVolume})` : 'No'} />
+                      <input type="hidden" name="project_complexity" value={`${projectData.projectContext.complexity}/10`} />
                       <input type="hidden" name="team_size" value={projectData.projectContext.teamSize} />
                       <input type="hidden" name="system_integration" value={projectData.projectContext.systemIntegration ? 'Yes' : 'No'} />
                       <input type="hidden" name="api_integrations" value={projectData.projectContext.apiIntegrations.toString()} />
-                      <input type="hidden" name="project_complexity" value={`${projectData.projectContext.complexity}/10`} />
                       {projectData.projectContext.description && (
                         <input type="hidden" name="project_description" value={projectData.projectContext.description} />
+                      )}
+
+                      {projectData.estimateResult && (
+                        <>
+                          <input type="hidden" name="timeline_range" value={projectData.estimateResult.timelineRange} />
+                          <input type="hidden" name="investment_range" value={projectData.estimateResult.investmentRange} />
+                          <input type="hidden" name="level_of_effort" value={projectData.estimateResult.levelOfEffort.toString()} />
+                          <input type="hidden" name="ai_insight_overview" value={projectData.estimateResult.aiInsight.overview} />
+                          <input type="hidden" name="ai_insight_technical" value={projectData.estimateResult.aiInsight.technical} />
+                          <input type="hidden" name="ai_insight_strategic" value={projectData.estimateResult.aiInsight.strategic} />
+                        </>
                       )}
 
                       <div className="flex justify-end space-x-3">
