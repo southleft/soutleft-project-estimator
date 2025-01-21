@@ -201,11 +201,12 @@ const ProjectScopeExplorer: React.FC = () => {
             <h3 className="text-lg font-semibold text-[#a49981]">Project Details</h3>
             <div className="flex-1">
               <ProjectContextForm context={projectContext} onChange={handleContextChange} />
-              <div className="mt-6 flex justify-center">
+              <div className="mt-8">
+                <hr className="border-accent/20 mb-8" />
                 <button
                   onClick={handleGenerateEstimate}
                   disabled={selectedServices.length === 0}
-                  className="o-button disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="o-button w-full disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <span data-text="Generate Estimate">Generate Estimate</span>
                 </button>

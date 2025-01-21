@@ -73,14 +73,10 @@ const ProjectContextForm: React.FC<ProjectContextFormProps> = ({ context, onChan
     e: React.ChangeEvent<HTMLSelectElement | HTMLTextAreaElement | HTMLInputElement>
   ) => {
     const { name, value, type } = e.target;
-    if (name === 'description') {
-      setDescription(value);
-    } else {
-      onChange({
-        ...context,
-        [name]: type === 'checkbox' ? (e.target as HTMLInputElement).checked : value,
-      });
-    }
+    onChange({
+      ...context,
+      [type === 'checkbox' ? name : e.target.id]: type === 'checkbox' ? (e.target as HTMLInputElement).checked : value,
+    });
   };
 
   const handleRefreshEstimate = () => {
@@ -95,13 +91,15 @@ const ProjectContextForm: React.FC<ProjectContextFormProps> = ({ context, onChan
       <style>{selectWrapperStyle}</style>
       <div className="space-y-6">
         <div className="space-y-2">
-          <label htmlFor="description" className="text-sm font-medium text-[#a49981]">
-            Tell us about your project
-          </label>
+          <LabelWithTooltip
+            label="Tell us about your project"
+            tooltip="Share your project vision and requirements to help us understand your needs better."
+          />
           <textarea
             id="description"
+            name="description"
             value={context.description}
-            onChange={(e) => handleChange('description', e.target.value)}
+            onChange={handleChange}
             className="w-full bg-[#333] rounded-md border-0 px-4 py-3 text-sm text-text placeholder:text-text/50"
             placeholder="Share your project vision and requirements..."
             rows={4}
