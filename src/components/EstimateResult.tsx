@@ -49,7 +49,7 @@ const EstimateResult: React.FC<EstimateResultProps> = ({
             setIsDrawerOpen(!isDrawerOpen);
           }}
         >
-          <div className="bg-background border-t border-x border-accent/20 rounded-t-lg px-6 py-2 flex items-center gap-2 hover:bg-background/80 transition-colors">
+          <div className="bg-background border-t border-x border-accent/20 rounded-t-lg px-6 py-2 flex items-center gap-2 hover:bg-background/80 transition-colors" style={{ marginBottom: '-1px' }}>
             <span className="text-sm font-medium text-[#a49981]">Estimate Details</span>
             {isDrawerOpen ? <ChevronDown className="w-4 h-4 text-accent" /> : <ChevronUp className="w-4 h-4 text-accent" />}
           </div>
