@@ -8,7 +8,7 @@ type ProjectContextFormProps = {
 };
 
 const Tooltip: React.FC<{ text: string }> = ({ text }) => (
-  <div className="absolute z-50 w-[280px] p-3 -translate-x-1/2 left-1/2 mt-2 text-sm bg-[#f3f1eb] text-[#333] border border-accent/20 rounded-lg shadow-lg whitespace-normal">
+  <div className="tooltip absolute z-[9999] w-[280px] p-3 -translate-x-1/2 left-1/2 bottom-[calc(100%+8px)] text-sm bg-[#f3f1eb] text-[#333] border border-accent/20 rounded-lg shadow-lg whitespace-normal">
     {text}
   </div>
 );
@@ -42,6 +42,7 @@ const selectWrapperStyle = `
     position: relative;
     display: inline-block;
     width: 100%;
+    z-index: 0;
   }
 
   .select-wrapper select {
@@ -61,6 +62,24 @@ const selectWrapperStyle = `
     color: #a49981;
     width: 1.25rem;
     height: 1.25rem;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    position: static;
+    pointer-events: auto;
+    margin: 0;
+    z-index: 0;
+    opacity: 1;
+  }
+
+  label span {
+    transform: none;
+  }
+
+  .tooltip {
+    z-index: 9999;
   }
 `;
 
@@ -148,31 +167,33 @@ const ProjectContextForm: React.FC<ProjectContextFormProps> = ({ context, onChan
 
         <div>
           <div className="flex items-center">
-            <input
-              type="checkbox"
-              name="contentMigration"
-              checked={context.contentMigration}
-              onChange={handleChange}
-              className="rounded border-accent/20 bg-background text-accent focus:ring-accent"
-            />
-            <div className="flex items-center">
-              <span className="text-sm font-medium text-[#a49981]">Content migration required</span>
-              <div className="relative inline-block ml-2">
-                <button
-                  type="button"
-                  onClick={() => setShowContentMigrationTooltip(!showContentMigrationTooltip)}
-                  onMouseEnter={() => setShowContentMigrationTooltip(true)}
-                  onMouseLeave={() => setShowContentMigrationTooltip(false)}
-                  className="p-1 text-text/50 hover:text-accent focus:outline-none transition-colors"
-                  aria-label="More information"
-                >
-                  <HelpCircle className="w-4 h-4" />
-                </button>
-                {showContentMigrationTooltip && (
-                  <Tooltip text="Indicate if your project requires migrating existing content from another platform or system. This helps us plan for data transfer and content restructuring." />
-                )}
+            <label>
+              <input
+                type="checkbox"
+                name="contentMigration"
+                checked={context.contentMigration}
+                onChange={handleChange}
+                className="rounded border-accent/20 bg-background text-accent focus:ring-accent"
+              />
+              <div className="flex items-center">
+                <span className="text-sm font-medium text-[#a49981]">Content migration required</span>
+                <div className="relative inline-block ml-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowContentMigrationTooltip(!showContentMigrationTooltip)}
+                    onMouseEnter={() => setShowContentMigrationTooltip(true)}
+                    onMouseLeave={() => setShowContentMigrationTooltip(false)}
+                    className="p-1 text-text/50 hover:text-accent focus:outline-none transition-colors"
+                    aria-label="More information"
+                  >
+                    <HelpCircle className="w-4 h-4" />
+                  </button>
+                  {showContentMigrationTooltip && (
+                    <Tooltip text="Indicate if your project requires migrating existing content from another platform or system. This helps us plan for data transfer and content restructuring." />
+                  )}
+                </div>
               </div>
-            </div>
+            </label>
           </div>
 
           {context.contentMigration && (
@@ -225,31 +246,33 @@ const ProjectContextForm: React.FC<ProjectContextFormProps> = ({ context, onChan
 
         <div>
           <div className="flex items-center">
-            <input
-              type="checkbox"
-              name="systemIntegration"
-              checked={context.systemIntegration}
-              onChange={handleChange}
-              className="rounded border-accent/20 bg-background text-accent focus:ring-accent"
-            />
-            <div className="flex items-center">
-              <span className="text-sm font-medium text-[#a49981]">Integration with existing systems required</span>
-              <div className="relative inline-block ml-2">
-                <button
-                  type="button"
-                  onClick={() => setShowSystemIntegrationTooltip(!showSystemIntegrationTooltip)}
-                  onMouseEnter={() => setShowSystemIntegrationTooltip(true)}
-                  onMouseLeave={() => setShowSystemIntegrationTooltip(false)}
-                  className="p-1 text-text/50 hover:text-accent focus:outline-none transition-colors"
-                  aria-label="More information"
-                >
-                  <HelpCircle className="w-4 h-4" />
-                </button>
-                {showSystemIntegrationTooltip && (
-                  <Tooltip text="Indicate if integration with existing systems is required, ensuring compatibility and efficiency." />
-                )}
+            <label>
+              <input
+                type="checkbox"
+                name="systemIntegration"
+                checked={context.systemIntegration}
+                onChange={handleChange}
+                className="rounded border-accent/20 bg-background text-accent focus:ring-accent"
+              />
+              <div className="flex items-center">
+                <span className="text-sm font-medium text-[#a49981]">Integration with existing systems required</span>
+                <div className="relative inline-block ml-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowSystemIntegrationTooltip(!showSystemIntegrationTooltip)}
+                    onMouseEnter={() => setShowSystemIntegrationTooltip(true)}
+                    onMouseLeave={() => setShowSystemIntegrationTooltip(false)}
+                    className="p-1 text-text/50 hover:text-accent focus:outline-none transition-colors"
+                    aria-label="More information"
+                  >
+                    <HelpCircle className="w-4 h-4" />
+                  </button>
+                  {showSystemIntegrationTooltip && (
+                    <Tooltip text="Indicate if integration with existing systems is required, ensuring compatibility and efficiency." />
+                  )}
+                </div>
               </div>
-            </div>
+            </label>
           </div>
         </div>
 
