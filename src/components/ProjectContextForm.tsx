@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ProjectContext } from '../types/project';
 import { Plus, Minus, HelpCircle, RefreshCw, ChevronDown } from 'lucide-react';
 
@@ -7,11 +7,72 @@ type ProjectContextFormProps = {
   onChange: (context: ProjectContext) => void;
 };
 
-const Tooltip: React.FC<{ text: string }> = ({ text }) => (
-  <div className="tooltip absolute z-[9999] w-[280px] p-3 -translate-x-1/2 left-1/2 bottom-[calc(100%+8px)] text-sm bg-[#f3f1eb] text-[#333] border border-accent/20 rounded-lg shadow-lg whitespace-normal">
-    {text}
-  </div>
-);
+const Tooltip: React.FC<{ text: string }> = ({ text }) => {
+  const tooltipRef = useRef<HTMLDivElement>(null);
+  const [tooltipPosition, setTooltipPosition] = useState<string>('bottom-[calc(100%+8px)]');
+
+  useEffect(() => {
+    const tooltip = tooltipRef.current;
+    if (!tooltip) return;
+
+    const updatePosition = () => {
+      const tooltipRect = tooltip.getBoundingClientRect();
+      const parentRect = tooltip.parentElement?.getBoundingClientRect();
+
+      if (!parentRect) return;
+
+      const viewportHeight = window.innerHeight;
+      const viewportWidth = window.innerWidth;
+
+      // Calculate available space in each direction
+      const spaceAbove = parentRect.top;
+      const spaceBelow = viewportHeight - parentRect.bottom;
+      const spaceLeft = parentRect.left;
+      const spaceRight = viewportWidth - parentRect.right;
+
+      let newPosition = '';
+
+      // Decide vertical position
+      if (spaceAbove >= tooltipRect.height || spaceAbove > spaceBelow) {
+        newPosition = 'bottom-[calc(100%+8px)]';
+      } else {
+        newPosition = 'top-[calc(100%+8px)]';
+      }
+
+      // Add horizontal position
+      if (spaceLeft < tooltipRect.width / 2) {
+        newPosition += ' left-0 translate-x-0';
+      } else if (spaceRight < tooltipRect.width / 2) {
+        newPosition += ' right-0 translate-x-0';
+      } else {
+        newPosition += ' left-1/2 -translate-x-1/2';
+      }
+
+      setTooltipPosition(newPosition);
+    };
+
+    // Initial position check
+    updatePosition();
+
+    // Add event listeners
+    window.addEventListener('scroll', updatePosition);
+    window.addEventListener('resize', updatePosition);
+
+    return () => {
+      window.removeEventListener('scroll', updatePosition);
+      window.removeEventListener('resize', updatePosition);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={tooltipRef}
+      className={`tooltip absolute z-[9999] w-[280px] p-3 text-sm bg-[#f3f1eb] text-[#333] border border-accent/20 rounded-lg shadow-lg whitespace-normal ${tooltipPosition}`}
+    >
+      {text}
+    </div>
+  );
+};
 
 const LabelWithTooltip: React.FC<{ label: string; tooltip: string }> = ({ label, tooltip }) => {
   const [showTooltip, setShowTooltip] = useState(false);
