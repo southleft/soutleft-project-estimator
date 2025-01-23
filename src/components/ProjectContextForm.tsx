@@ -64,7 +64,7 @@ const selectWrapperStyle = `
     height: 1.25rem;
   }
 
-  label {
+  .project-details label {
     display: flex;
     align-items: center;
     position: static;
@@ -74,12 +74,28 @@ const selectWrapperStyle = `
     opacity: 1;
   }
 
-  label span {
+  .project-details label span {
     transform: none;
   }
 
-  .tooltip {
+  .project-details .tooltip {
     z-index: 9999;
+  }
+
+  h2 {
+    font-size: var(--font-size-h2);
+  }
+
+  .o-link, a {
+    color: var(--color-primary);
+  }
+
+  textarea {
+    color: var(--theme-text-color);
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-md);
+    line-height: 1.5;
+    padding: calc(var(--space)* .75) calc(var(--space)* 1) calc(var(--space)* .6);
   }
 `;
 
@@ -108,7 +124,7 @@ const ProjectContextForm: React.FC<ProjectContextFormProps> = ({ context, onChan
   return (
     <>
       <style>{selectWrapperStyle}</style>
-      <div className="space-y-6">
+      <div className="project-details space-y-6">
         <div className="space-y-2">
           <LabelWithTooltip
             label="Tell us about your project"
