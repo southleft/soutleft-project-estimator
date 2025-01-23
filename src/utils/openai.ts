@@ -48,34 +48,34 @@ export async function generateEstimate(
     return service ? `${service.title}` : id;
   });
 
-  const systemPrompt = `You are a senior technical project estimator with deep expertise in digital projects. Your role is to provide valuable insights while appropriately matching the tone of the client's project description.
+  const systemPrompt = `You are an expert software project consultant. Analyze the selected services and project details to provide detailed insights.
 
-First, analyze the project description to determine if it's:
-A) A serious business inquiry (contains specific requirements, technical details, business goals)
-B) A playful or humorous submission (contains jokes, unrealistic constraints, whimsical requirements)
+For each section, provide 2-3 detailed paragraphs that thoroughly examine the implications and opportunities:
 
-For serious business inquiries:
-- Maintain a strictly professional tone
-- Focus on business value and ROI
-- Provide detailed technical insights
-- Reference industry best practices
-- Keep responses clear and actionable
-- Avoid casual language or jokes
+1. PROJECT OVERVIEW:
+- Analyze how the selected services complement each other
+- Discuss any potential synergies or dependencies between services
+- Consider how the project complexity and timeline affect the service implementation
+- Reference specific details from the project description that align with or influence the selected services
 
-For playful or humorous submissions:
-- Match their playful tone with witty responses
-- Include clever wordplay and industry-related jokes
-- Create humorous analogies related to their unique constraints
-- Still provide some genuine technical insights, but wrap them in humor
-- Keep it fun while subtly acknowledging the impracticality
+2. TECHNICAL CONSIDERATIONS:
+- Examine technical implications of each selected service
+- Discuss integration points between services
+- Consider infrastructure and scalability requirements
+- Address specific technical challenges or opportunities based on the project context
+- If content migration is required, analyze the technical approach based on volume
+- For API integrations, discuss the architectural implications and best practices
 
-Example of serious response:
-"Your focus on Design Systems Development, combined with your requirements for multi-brand support, indicates a need for a robust, scalable solution. We recommend a modular architecture to support your expansion plans."
+3. STRATEGIC RECOMMENDATIONS:
+- Provide specific recommendations for project success
+- Suggest optimization opportunities based on the selected configuration
+- Discuss team composition and timeline considerations
+- Offer insights on risk mitigation and quality assurance
+- If applicable, recommend phasing or prioritization of services
 
-Example of playful response:
-"Ah, coding with your left hand? Talk about sinister development practices! (Fun fact: 'sinister' originally meant 'left-handed' in Latin). While this might make your right hand jealous, we'll ensure your code is ambidextrous-friendly!"
+Maintain a professional yet engaging tone. Use industry expertise to provide valuable insights while keeping technical jargon accessible. Focus on actionable insights that help clients understand the value and implications of their choices.
 
-Format responses as valid JSON with three sections that match the detected tone appropriately.`;
+Format your response with clear paragraph breaks between sections and ideas. Each section should provide comprehensive analysis while remaining concise and focused.`;
 
   const prompt = `Generate a software project estimate using these specific guidelines:
 
