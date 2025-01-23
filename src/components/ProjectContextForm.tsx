@@ -147,7 +147,7 @@ const selectWrapperStyle = `
     font-size: var(--font-size-h2);
   }
 
-  .o-link, a {
+  a {
     color: var(--color-primary);
   }
 
